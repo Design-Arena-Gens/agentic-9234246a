@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f9fafb;
+  --foreground: #0f172a;
+  --surface: rgba(255, 255, 255, 0.92);
+  --hero-gradient: radial-gradient(
+      circle at top left,
+      rgba(255, 214, 10, 0.35),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(20, 184, 166, 0.35),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(59, 130, 246, 0.3),
+      transparent 50%
+    ),
+    #f8fafc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-primary);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #020617;
+    --foreground: #f8fafc;
+    --surface: rgba(15, 23, 42, 0.9);
+    --hero-gradient: radial-gradient(
+        circle at top left,
+        rgba(255, 214, 10, 0.18),
+        transparent 55%
+      ),
+      radial-gradient(
+        circle at 20% 80%,
+        rgba(56, 189, 248, 0.22),
+        transparent 55%
+      ),
+      radial-gradient(
+        circle at 80% 20%,
+        rgba(199, 210, 254, 0.2),
+        transparent 50%
+      ),
+      #020617;
+  }
+}
+
+body {
+  min-height: 100vh;
+  background: var(--hero-gradient);
+  color: var(--foreground);
+  font-family: var(--font-primary), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.glass-panel {
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px -32px rgba(15, 23, 42, 0.45);
+}
+
+.prose {
+  color: inherit;
+  font-family: inherit;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-display);
+  color: var(--foreground);
+  margin-top: 1.5em;
+  margin-bottom: 0.6em;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin-bottom: 1em;
+}
+
+.prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+
+.prose strong {
+  color: #0f172a;
+}
+
+.prose blockquote {
+  border-left: 3px solid rgba(15, 23, 42, 0.15);
+  padding-left: 1rem;
+  color: rgba(15, 23, 42, 0.8);
+  font-style: italic;
+}
